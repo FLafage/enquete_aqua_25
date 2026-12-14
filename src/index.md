@@ -3,47 +3,56 @@ title: Vue d'ensemble
 toc: false
 ---
 
-# Aquaculture en France — Chiffres clés 2025
-
 ```js
+import { icon, kpiCard } from "./components/icons.js";
+
 const aqua = await FileAttachment("data/aquaculture.json").json();
 
 const fmt = (n, dec = 0) =>
   typeof n === "number"
     ? n.toLocaleString("fr-FR", { maximumFractionDigits: dec })
-    : "s";
+    : "s (secret)";
 
-// Extraction des totaux nationaux
 const ventesToutes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Toutes");
 const emploiTotal = aqua.EMPLOI_GLOBAL.donnees.find((d) => d["Activité principale"] === "Total");
 ```
 
+<h1 class="titre-page">${icon("waves", { size: 24, color: "#0b4f6c", badge: true })} Aquaculture en France — Chiffres clés 2025</h1>
+
 <div class="grid grid-cols-4">
-  <div class="card">
-    <h2>Ventes finales (volume)</h2>
-    <div class="kpi-valeur">${fmt(ventesToutes["Volume"])} t</div>
-    <div class="kpi-sous">Tonnes poids vif</div>
-  </div>
-  <div class="card">
-    <h2>Chiffre d'affaires ventes finales</h2>
-    <div class="kpi-valeur">${fmt(ventesToutes["Valeur"] / 1000, 1)} M€</div>
-    <div class="kpi-sous">Prix moyen : ${fmt(ventesToutes["Prix unitaire"], 2)} €/kg</div>
-  </div>
-  <div class="card">
-    <h2>Entreprises aquacoles</h2>
-    <div class="kpi-valeur">${fmt(emploiTotal["Nombre d'entreprises"])}</div>
-    <div class="kpi-sous">${fmt(ventesToutes["Entreprises avec des ventes à la consommation"])} avec ventes finales</div>
-  </div>
-  <div class="card">
-    <h2>Emploi total</h2>
-    <div class="kpi-valeur">${fmt(emploiTotal["ETP"])} ETP</div>
-    <div class="kpi-sous">${fmt(emploiTotal["Effectif total"])} personnes (${fmt(emploiTotal["Effectif permanent"])} perm.)</div>
-  </div>
+  ${kpiCard({
+    titre: "Ventes finales (volume)",
+    valeur: `${fmt(ventesToutes["Volume"])} t`,
+    sous: "Tonnes poids vif",
+    icone: "scale",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Valeur ventes finales",
+    valeur: `${fmt(ventesToutes["Valeur"] / 1000, 1)} M€`,
+    sous: `Prix moyen : ${fmt(ventesToutes["Prix unitaire"], 2)} €/kg`,
+    icone: "euro",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Entreprises aquacoles",
+    valeur: fmt(emploiTotal["Nombre d'entreprises"]),
+    sous: `${fmt(ventesToutes["Entreprises avec des ventes à la consommation"])} avec ventes finales`,
+    icone: "building",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Emploi total",
+    valeur: `${fmt(emploiTotal["ETP"])} ETP`,
+    sous: `${fmt(emploiTotal["Effectif total"])} personnes (${fmt(emploiTotal["Effectif permanent"])} perm.)`,
+    icone: "users",
+    couleur: "#6a994e"
+  })}
 </div>
 
 ---
 
-## Ventes finales par espèce
+<h2 class="titre-section">${icon("chart", { size: 20, color: "#0b4f6c" })} Ventes finales par espèce</h2>
 
 ```js
 const indicateurs = [
@@ -62,7 +71,6 @@ const metrique = view(
 ```
 
 ```js
-// Association de chaque sous-espèce à sa grande filière
 let filiereCourante = "";
 const especes = [];
 for (const ligne of aqua.AQUA_VENTES_PROD.donnees) {
@@ -120,13 +128,15 @@ display(
 
 <details class="note-agreste">
   <summary>Note de lecture et méthodologie Agreste</summary>
-  <p>${aqua.AQUA_VENTES_PROD.meta.lecture}</p>
-  <p style="white-space: pre-line;">${aqua.AQUA_VENTES_PROD.meta.note}</p>
-  <p><strong>${aqua.AQUA_VENTES_PROD.meta.source}</strong> — ${aqua.AQUA_VENTES_PROD.meta.champ}</p>
+  <p>${aqua.AQUA_VENTES_PROD.meta.lecture ?? ""}</p>
+  <p style="white-space: pre-line;">${aqua.AQUA_VENTES_PROD.meta.note ?? ""}</p>
+  <p><strong>${aqua.AQUA_VENTES_PROD.meta.source ?? ""}</strong> — ${aqua.AQUA_VENTES_PROD.meta.champ ?? ""}</p>
 </details>
 </div>
 
-## Emploi par activité principale (ETP)
+---
+
+<h2 class="titre-section">${icon("users", { size: 20, color: "#0b4f6c" })} Emploi par activité principale (ETP)</h2>
 
 ```js
 const emploiFilieres = aqua.EMPLOI_GLOBAL.donnees.filter(
@@ -142,7 +152,7 @@ display(
     Plot.plot({
       width,
       marginLeft: 250,
-      marginRight: 70,
+      marginRight: 75,
       x: { label: "Équivalents temps plein (ETP)", grid: true },
       y: { label: null },
       marks: [

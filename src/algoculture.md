@@ -3,9 +3,9 @@ title: Algoculture
 toc: false
 ---
 
-# Culture d'algues et de cyanobactéries en 2025
-
 ```js
+import { icon, kpiCard } from "./components/icons.js";
+
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
 
@@ -20,32 +20,42 @@ const prodMacro = aqua.ALGO_PROD_ADULTE.donnees.find((d) => d["Espèce"] === "Ma
 const prodMicro = aqua.ALGO_PROD_ADULTE.donnees.find((d) => d["Espèce"] === "Micro-algues");
 ```
 
+<h1 class="titre-page">${icon("algae", { size: 24, color: "#6a994e", badge: true })} Culture d'algues et de cyanobactéries en 2025</h1>
+
 <div class="grid grid-cols-4">
-  <div class="card">
-    <h2>Production totale</h2>
-    <div class="kpi-valeur">${fmt(prodEnsemble["Volume"], 1)} t</div>
-    <div class="kpi-sous">Tonnes poids vif (hors semences)</div>
-  </div>
-  <div class="card">
-    <h2>Chiffre d'affaires</h2>
-    <div class="kpi-valeur">${fmt(prodEnsemble["Valeur"] / 1000, 2)} M€</div>
-    <div class="kpi-sous">Dont ${fmt(prodSpiru["Valeur"])} k€ en spiruline (${fmt((prodSpiru["Valeur"] / prodEnsemble["Valeur"]) * 100, 0)} %)</div>
-  </div>
-  <div class="card">
-    <h2>Entreprises productrices</h2>
-    <div class="kpi-valeur">${fmt(prodEnsemble["Entreprises productrices"])}</div>
-    <div class="kpi-sous">${fmt(prodSpiru["Entreprises productrices"])} spiruline · ${fmt(prodMacro["Entreprises productrices"])} macro · ${fmt(prodMicro["Entreprises productrices"])} micro</div>
-  </div>
-  <div class="card">
-    <h2>Prix moyen pondéré</h2>
-    <div class="kpi-valeur">${fmt(prodEnsemble["Prix moyen"], 1)} €/kg</div>
-    <div class="kpi-sous">Macro : ${fmt(prodMacro["Prix moyen"], 2)} € · Spiru. : ${fmt(prodSpiru["Prix moyen"], 2)} € · Micro : ${fmt(prodMicro["Prix moyen"], 2)} €</div>
-  </div>
+  ${kpiCard({
+    titre: "Production totale",
+    valeur: `${fmt(prodEnsemble["Volume"], 1)} t`,
+    sous: "Tonnes poids vif (hors semences)",
+    icone: "scale",
+    couleur: "#6a994e"
+  })}
+  ${kpiCard({
+    titre: "Chiffre d'affaires",
+    valeur: `${fmt(prodEnsemble["Valeur"] / 1000, 2)} M€`,
+    sous: `Dont ${fmt(prodSpiru["Valeur"])} k€ en spiruline (${fmt((prodSpiru["Valeur"] / prodEnsemble["Valeur"]) * 100, 0)} %)`,
+    icone: "euro",
+    couleur: "#6a994e"
+  })}
+  ${kpiCard({
+    titre: "Entreprises productrices",
+    valeur: fmt(prodEnsemble["Entreprises productrices"]),
+    sous: `${fmt(prodSpiru["Entreprises productrices"])} spiruline · ${fmt(prodMacro["Entreprises productrices"])} macro · ${fmt(prodMicro["Entreprises productrices"])} micro`,
+    icone: "building",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Prix moyen pondéré",
+    valeur: `${fmt(prodEnsemble["Prix moyen"], 1)} €/kg`,
+    sous: `Macro : ${fmt(prodMacro["Prix moyen"], 2)} € · Spiru. : ${fmt(prodSpiru["Prix moyen"], 2)} € · Micro : ${fmt(prodMicro["Prix moyen"], 2)} €`,
+    icone: "tag",
+    couleur: "#0b4f6c"
+  })}
 </div>
 
 ---
 
-## 1. Implantation régionale de la spiruline
+<h2 class="titre-section">${icon("map", { size: 20, color: "#6a994e" })} 1. Implantation régionale de la spiruline</h2>
 
 ```js
 const optionsSpiru = [
@@ -178,7 +188,7 @@ display(
 
 ---
 
-## 2. Débouchés et modes de conditionnement (CA en k€)
+<h2 class="titre-section">${icon("chart", { size: 20, color: "#6a994e" })} 2. Débouchés et modes de conditionnement (CA en k€)</h2>
 
 ```js
 const especeAlgo = view(
@@ -190,7 +200,6 @@ const especeAlgo = view(
 ```
 
 ```js
-// Destinations détaillées (sous-catégories)
 const destAlgoBrut = aqua.ALGO_CA_DESTI_VENTES.donnees.filter(
   (d) => d._sousCategorie && d["Destination des ventes"] !== "Ensemble"
 );
@@ -201,7 +210,6 @@ const destAlgoSecrets = destAlgoBrut
   .filter((d) => d[especeAlgo] === "s")
   .map((d) => d["Destination des ventes"]);
 
-// Conditionnement / transformation
 const condiBrut = aqua.ALGO_CA_CONDI_TRANSFO.donnees.filter(
   (d) => d["Mode de conditionnement / transformation"] !== "Ensemble"
 );
@@ -291,7 +299,7 @@ display(
 
 ---
 
-## 3. Labels de qualité et événements exceptionnels
+<h2 class="titre-section">${icon("award", { size: 20, color: "#6a994e" })} 3. Labels de qualité et événements exceptionnels</h2>
 
 ```js
 const labelsLong = [];

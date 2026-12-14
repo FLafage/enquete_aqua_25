@@ -12,7 +12,7 @@ for (const nomFeuille of classeur.SheetNames) {
   const feuille = classeur.Sheets[nomFeuille];
   const lignes = XLSX.utils.sheet_to_json(feuille, { header: 1, defval: null });
 
-  // Propagation des cellules fusionnées uniquement dans le corps du tableau (à partir de la ligne 5)
+  // Propagation des cellules fusionnées dans le corps du tableau (à partir de la ligne 5)
   for (const m of feuille["!merges"] ?? []) {
     if (m.s.r < 4) continue;
     const valeur = lignes[m.s.r]?.[m.s.c] ?? null;
@@ -25,8 +25,10 @@ for (const nomFeuille of classeur.SheetNames) {
 
   const titre = String(lignes[0]?.[0] ?? nomFeuille).trim();
 
-  // Détection des 2 structures présentes dans le classeur Agreste
-  const l2NonVides = (lignes[2] ?? []).filter((c) => c !== null && String(c).trim() !== "");
+  // Détection des 2 structures d'en-têtes du classeur Agreste
+  const l2NonVides = (lignes[2] ?? []).filter(
+    (c) => c !== null && String(c).trim() !== ""
+  );
   const estUniteGlobale =
     l2NonVides.length === 1 && String(l2NonVides[0]).trim().startsWith("en ");
 

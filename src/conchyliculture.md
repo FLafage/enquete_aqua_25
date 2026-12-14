@@ -3,9 +3,9 @@ title: Conchyliculture
 toc: false
 ---
 
-# Conchyliculture et élevage de crustacés en 2025
-
 ```js
+import { icon, kpiCard } from "./components/icons.js";
+
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
 
@@ -14,7 +14,13 @@ const fmt = (n, dec = 0) =>
     ? n.toLocaleString("fr-FR", { maximumFractionDigits: dec })
     : "s (secret)";
 
-// Coordonnées côtières des 7 bassins conchylicoles
+const conchVentes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Coquillages et crustacés");
+const huitresVentes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Huîtres");
+const moulesVentes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Moules");
+const conchEmploi = aqua.EMPLOI_GLOBAL.donnees.find(
+  (d) => d["Activité principale"] === "Conchyliculture et élevage de crustacés"
+);
+
 const coordsBassins = {
   "Normandie-Mer du Nord": { lon: -1.2, lat: 49.45 },
   "Bretagne-Nord": { lon: -2.6, lat: 48.65 },
@@ -26,7 +32,42 @@ const coordsBassins = {
 };
 ```
 
-## 1. Carte des ventes par bassin conchylicole (stade adulte)
+<h1 class="titre-page">${icon("shell", { size: 24, color: "#0b4f6c", badge: true })} Conchyliculture et élevage de crustacés en 2025</h1>
+
+<div class="grid grid-cols-4">
+  ${kpiCard({
+    titre: "Ventes finales (volume)",
+    valeur: `${fmt(conchVentes["Volume"])} t`,
+    sous: `Huîtres : ${fmt(huitresVentes["Volume"])} t · Moules : ${fmt(moulesVentes["Volume"])} t`,
+    icone: "scale",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Valeur ventes finales",
+    valeur: `${fmt(conchVentes["Valeur"] / 1000, 1)} M€`,
+    sous: `Prix moyen : ${fmt(conchVentes["Prix unitaire"], 2)} €/kg`,
+    icone: "euro",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Entreprises conchylicoles",
+    valeur: fmt(conchEmploi["Nombre d'entreprises"]),
+    sous: `${fmt(conchVentes["Entreprises avec des ventes à la consommation"])} avec ventes finales`,
+    icone: "building",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Emploi conchylicole",
+    valeur: `${fmt(conchEmploi["ETP"])} ETP`,
+    sous: `${fmt(conchEmploi["Effectif total"])} personnes (${fmt(conchEmploi["ETP moyen par entreprise"], 2)} ETP/entr.)`,
+    icone: "users",
+    couleur: "#6a994e"
+  })}
+</div>
+
+---
+
+<h2 class="titre-section">${icon("map", { size: 20, color: "#0b4f6c" })} 1. Carte des ventes par bassin conchylicole (stade adulte)</h2>
 
 ```js
 const espece = view(
@@ -200,7 +241,7 @@ display(
 
 ---
 
-## 2. Évolution du captage de naissains (2018–2024)
+<h2 class="titre-section">${icon("trending", { size: 20, color: "#0b4f6c" })} 2. Évolution du captage de naissains (2018–2024)</h2>
 
 ```js
 const optionsCaptage = [
@@ -269,7 +310,7 @@ display(
 
 ---
 
-## 3. Événements exceptionnels déclarés par bassin (% d'entreprises)
+<h2 class="titre-section">${icon("alert", { size: 20, color: "#e76f51" })} 3. Événements exceptionnels déclarés par bassin (% d'entreprises)</h2>
 
 ```js
 const colonnesAleas = aqua.CONCH_EVENEMENTS_EXCEP.colonnes.filter(

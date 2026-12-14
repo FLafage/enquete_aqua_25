@@ -3,9 +3,9 @@ title: Emploi et dirigeants
 toc: false
 ---
 
-# Emploi et profil des dirigeants en 2025
-
 ```js
+import { icon, kpiCard } from "./components/icons.js";
+
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
 
@@ -28,32 +28,42 @@ const coordsBassins = {
 };
 ```
 
+<h1 class="titre-page">${icon("users", { size: 24, color: "#0b4f6c", badge: true })} Emploi et profil des dirigeants en 2025</h1>
+
 <div class="grid grid-cols-4">
-  <div class="card">
-    <h2>Emploi total (ETP)</h2>
-    <div class="kpi-valeur">${fmt(emploiTotal["ETP"])} ETP</div>
-    <div class="kpi-sous">Moyenne : ${fmt(emploiTotal["ETP moyen par entreprise"], 2)} · Médiane : ${fmt(emploiTotal["ETP médian par entreprise"], 2)}</div>
-  </div>
-  <div class="card">
-    <h2>Effectif total</h2>
-    <div class="kpi-valeur">${fmt(emploiTotal["Effectif total"])}</div>
-    <div class="kpi-sous">${fmt(emploiTotal["Effectif permanent"])} permanents · ${fmt(emploiTotal["Effectif occasionnel"])} occasionnels</div>
-  </div>
-  <div class="card">
-    <h2>Entreprises aquacoles</h2>
-    <div class="kpi-valeur">${fmt(emploiTotal["Nombre d'entreprises"])}</div>
-    <div class="kpi-sous">74 % en conchyliculture · 19 % en pisciculture · 7 % en algues</div>
-  </div>
-  <div class="card">
-    <h2>Part des femmes (ETP)</h2>
-    <div class="kpi-valeur">${fmt(femmesTotal["Proportion de femmes dans les ETP de l'entreprise"], 1)} %</div>
-    <div class="kpi-sous">${fmt(femmesTotal["Proportion de femmes parmi les dirigeants"], 1)} % des dirigeants · ${fmt(femmesTotal["Proportion de femmes parmi les employés permanents"], 1)} % des permanents</div>
-  </div>
+  ${kpiCard({
+    titre: "Emploi total (ETP)",
+    valeur: `${fmt(emploiTotal["ETP"])} ETP`,
+    sous: `Moyenne : ${fmt(emploiTotal["ETP moyen par entreprise"], 2)} · Médiane : ${fmt(emploiTotal["ETP médian par entreprise"], 2)}`,
+    icone: "users",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Effectif total",
+    valeur: fmt(emploiTotal["Effectif total"]),
+    sous: `${fmt(emploiTotal["Effectif permanent"])} permanents · ${fmt(emploiTotal["Effectif occasionnel"])} occasionnels`,
+    icone: "briefcase",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Entreprises aquacoles",
+    valeur: fmt(emploiTotal["Nombre d'entreprises"]),
+    sous: "74 % conchyliculture · 19 % pisciculture · 7 % algues",
+    icone: "building",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Part des femmes (ETP)",
+    valeur: `${fmt(femmesTotal["Proportion de femmes dans les ETP de l'entreprise"], 1)} %`,
+    sous: `${fmt(femmesTotal["Proportion de femmes parmi les dirigeants"], 1)} % des dirigeants · ${fmt(femmesTotal["Proportion de femmes parmi les employés permanents"], 1)} % des permanents`,
+    icone: "percent",
+    couleur: "#6a994e"
+  })}
 </div>
 
 ---
 
-## 1. Répartition territoriale de l'emploi par filière
+<h2 class="titre-section">${icon("map", { size: 20, color: "#0b4f6c" })} 1. Répartition territoriale de l'emploi par filière</h2>
 
 ```js
 const optionsFiliereGeo = [
@@ -275,7 +285,7 @@ display(
 
 ---
 
-## 2. Structure de l'emploi et taille des entreprises par filière
+<h2 class="titre-section">${icon("chart", { size: 20, color: "#0b4f6c" })} 2. Structure de l'emploi et taille des entreprises par filière</h2>
 
 ```js
 const filieresEmploi = aqua.EMPLOI_GLOBAL.donnees.filter(
@@ -364,7 +374,7 @@ display(
 
 ---
 
-## 3. Place des femmes dans les entreprises aquacoles (%)
+<h2 class="titre-section">${icon("percent", { size: 20, color: "#2a9d8f" })} 3. Place des femmes dans les entreprises aquacoles (%)</h2>
 
 ```js
 const colsFemmes = [
@@ -429,7 +439,7 @@ display(
 
 ---
 
-## 4. Profil des dirigeants et projets de transmission à 5 ans
+<h2 class="titre-section">${icon("briefcase", { size: 20, color: "#0b4f6c" })} 4. Profil des dirigeants et projets de transmission à 5 ans</h2>
 
 ```js
 const filieresDir = [
@@ -449,7 +459,6 @@ const filiereDir = view(
 ```
 
 ```js
-// 1. Âge des dirigeants (hors Indéterminé et Total)
 const ageBrut = aqua.EMPLOI_DIRIGEANTS_AGE.donnees;
 const ageIndet = ageBrut.find((d) => d["Classe d'âge"] === "Indéterminé")?.[filiereDir];
 const ageTotal = ageBrut.find((d) => d["Classe d'âge"] === "Total")?.[filiereDir];
@@ -463,17 +472,14 @@ const ageSecrets = ageBrut
   .filter((d) => d[filiereDir] === "s")
   .map((d) => d["Classe d'âge"]);
 
-// 2. Diplôme des dirigeants
 const diplomeData = aqua.EMPLOI_DIRIGEANTS_DIPLOME.donnees.filter(
   (d) => d["Diplôme"] !== "Total" && typeof d[filiereDir] === "number"
 );
 
-// 3. Régime social des dirigeants
 const regimeData = aqua.EMPLOI_DIRIGEANTS_REGIME.donnees.filter(
   (d) => d["Régime social"] !== "Total" && typeof d[filiereDir] === "number"
 );
 
-// 4. Projets de transmission à 5 ans
 const transBrut = aqua.AQUA_PROJET_TRANSMISSION.donnees.filter(
   (d) => d["Projet de transmission"] !== "Total"
 );

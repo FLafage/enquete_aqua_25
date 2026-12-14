@@ -3,9 +3,9 @@ title: Pisciculture
 toc: false
 ---
 
-# Pisciculture en 2025
-
 ```js
+import { icon, kpiCard } from "./components/icons.js";
+
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
 
@@ -13,9 +13,49 @@ const fmt = (n, dec = 0) =>
   typeof n === "number"
     ? n.toLocaleString("fr-FR", { maximumFractionDigits: dec })
     : "s (secret)";
+
+const pisciVentes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Poissons");
+const truiteVentes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Truites et autres salmonidés - chair");
+const pisciCaTotal = aqua.PISCI_CA_REGION.donnees.find((d) => d["Région du siège de l'entreprise"] === "Total");
+const pisciEmploi = aqua.EMPLOI_PISCI_REG_ADMIN.donnees.find((d) => d["Région administrative"] === "Total");
 ```
 
-## 1. Chiffre d'affaires régional de la pisciculture
+<h1 class="titre-page">${icon("fish", { size: 24, color: "#2a9d8f", badge: true })} Pisciculture en 2025</h1>
+
+<div class="grid grid-cols-4">
+  ${kpiCard({
+    titre: "Ventes finales (volume)",
+    valeur: `${fmt(pisciVentes["Volume"])} t`,
+    sous: `Dont ${fmt(truiteVentes["Volume"])} t de truites et salmonidés`,
+    icone: "scale",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Chiffre d'affaires total",
+    valeur: `${fmt(pisciCaTotal["Valeur"] / 1000, 1)} M€`,
+    sous: `Toutes destinations (${fmt(pisciVentes["Valeur"] / 1000, 1)} M€ ventes finales)`,
+    icone: "euro",
+    couleur: "#2a9d8f"
+  })}
+  ${kpiCard({
+    titre: "Entreprises piscicoles",
+    valeur: fmt(pisciEmploi["Nombre d'entreprises"]),
+    sous: `${fmt(pisciCaTotal["Entreprises productrices"])} entreprises productrices`,
+    icone: "building",
+    couleur: "#0b4f6c"
+  })}
+  ${kpiCard({
+    titre: "Emploi piscicole",
+    valeur: `${fmt(pisciEmploi["ETP"])} ETP`,
+    sous: `${fmt(pisciEmploi["Effectif total"])} personnes (${fmt(pisciEmploi["ETP moyen par entreprise"], 2)} ETP/entr.)`,
+    icone: "users",
+    couleur: "#6a994e"
+  })}
+</div>
+
+---
+
+<h2 class="titre-section">${icon("map", { size: 20, color: "#2a9d8f" })} 1. Chiffre d'affaires régional de la pisciculture</h2>
 
 ```js
 const caParRegion = new Map(
@@ -126,9 +166,16 @@ display(
   </div>
 </div>
 
+<details class="note-agreste">
+  <summary>Note de lecture et source (CA pisciculture par région)</summary>
+  <p>${aqua.PISCI_CA_REGION.meta.lecture ?? ""}</p>
+  <p style="white-space: pre-line;">${aqua.PISCI_CA_REGION.meta.note ?? ""}</p>
+  <p><strong>${aqua.PISCI_CA_REGION.meta.source ?? ""}</strong> — ${aqua.PISCI_CA_REGION.meta.champ ?? ""}</p>
+</details>
+
 ---
 
-## 2. Production par espèce et destination
+<h2 class="titre-section">${icon("chart", { size: 20, color: "#2a9d8f" })} 2. Production par espèce et destination</h2>
 
 ```js
 const optionsDest = [
@@ -185,7 +232,7 @@ display(
 
 ---
 
-## 3. Dispersion régionale des prix de la truite arc-en-ciel portion (- 500 g)
+<h2 class="titre-section">${icon("tag", { size: 20, color: "#2a9d8f" })} 3. Dispersion régionale des prix de la truite arc-en-ciel portion (- 500 g)</h2>
 
 ```js
 const optionsStade = [
