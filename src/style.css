@@ -1,0 +1,82 @@
+@import url("observablehq:default.css");
+@import url("observablehq:theme-air.css");
+
+@font-face {
+  font-family: "Marianne";
+  src: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14/dist/fonts/Marianne-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Marianne";
+  src: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14/dist/fonts/Marianne-Regular_Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Marianne";
+  src: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14/dist/fonts/Marianne-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Marianne";
+  src: url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14/dist/fonts/Marianne-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --theme-foreground-focus: #0b4f6c;
+  --plot-background: #ffffff;
+  --sans-serif: "Marianne", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Marianne", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+svg {
+  font-family: var(--sans-serif);
+}
+
+svg,
+g[aria-label="tip"] {
+  --plot-background: #ffffff;
+  color: #1b1e23;
+}
+
+.kpi-valeur {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0b4f6c;
+  line-height: 1.1;
+  margin: 0.35rem 0;
+}
+
+.kpi-sous {
+  font-size: 0.85rem;
+  color: var(--theme-foreground-muted);
+}
+
+details.note-agreste {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #0b4f6c;
+  background: var(--theme-background-alt);
+  font-size: 0.88rem;
+}
+
+details.note-agreste summary {
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,0 +1,171 @@
+---
+title: Vue d'ensemble
+toc: false
+---
+
+# Aquaculture en France — Chiffres clés 2025
+
+```js
+const aqua = await FileAttachment("data/aquaculture.json").json();
+
+const fmt = (n, dec = 0) =>
+  typeof n === "number"
+    ? n.toLocaleString("fr-FR", { maximumFractionDigits: dec })
+    : "s";
+
+// Extraction des totaux nationaux
+const ventesToutes = aqua.AQUA_VENTES_PROD.donnees.find((d) => d["Espèce"] === "Toutes");
+const emploiTotal = aqua.EMPLOI_GLOBAL.donnees.find((d) => d["Activité principale"] === "Total");
+```
+
+<div class="grid grid-cols-4">
+  <div class="card">
+    <h2>Ventes finales (volume)</h2>
+    <div class="kpi-valeur">${fmt(ventesToutes["Volume"])} t</div>
+    <div class="kpi-sous">Tonnes poids vif</div>
+  </div>
+  <div class="card">
+    <h2>Chiffre d'affaires ventes finales</h2>
+    <div class="kpi-valeur">${fmt(ventesToutes["Valeur"] / 1000, 1)} M€</div>
+    <div class="kpi-sous">Prix moyen : ${fmt(ventesToutes["Prix unitaire"], 2)} €/kg</div>
+  </div>
+  <div class="card">
+    <h2>Entreprises aquacoles</h2>
+    <div class="kpi-valeur">${fmt(emploiTotal["Nombre d'entreprises"])}</div>
+    <div class="kpi-sous">${fmt(ventesToutes["Entreprises avec des ventes à la consommation"])} avec ventes finales</div>
+  </div>
+  <div class="card">
+    <h2>Emploi total</h2>
+    <div class="kpi-valeur">${fmt(emploiTotal["ETP"])} ETP</div>
+    <div class="kpi-sous">${fmt(emploiTotal["Effectif total"])} personnes (${fmt(emploiTotal["Effectif permanent"])} perm.)</div>
+  </div>
+</div>
+
+---
+
+## Ventes finales par espèce
+
+```js
+const indicateurs = [
+  { col: "Valeur", label: "Valeur (en milliers d'euros)", dec: 0 },
+  { col: "Volume", label: "Volume (en tonnes poids vif)", dec: 0 },
+  { col: "Prix unitaire", label: "Prix moyen unitaire (en €/kg)", dec: 2 }
+];
+
+const metrique = view(
+  Inputs.radio(indicateurs, {
+    label: "Indicateur affiché",
+    value: indicateurs[0],
+    format: (d) => d.col
+  })
+);
+```
+
+```js
+// Association de chaque sous-espèce à sa grande filière
+let filiereCourante = "";
+const especes = [];
+for (const ligne of aqua.AQUA_VENTES_PROD.donnees) {
+  if (ligne["Espèce"] === "Toutes") continue;
+  if (!ligne._sousCategorie) {
+    filiereCourante = ligne["Espèce"];
+  } else {
+    especes.push({ ...ligne, filiere: filiereCourante });
+  }
+}
+```
+
+<div class="card">
+
+```js
+display(
+  resize((width) =>
+    Plot.plot({
+      width,
+      marginLeft: 270,
+      marginRight: 75,
+      x: { label: metrique.label, grid: true },
+      y: { label: null },
+      color: {
+        legend: true,
+        domain: [
+          "Coquillages et crustacés",
+          "Poissons",
+          "Culture d'algues et de cyanobactéries"
+        ],
+        range: ["#0b4f6c", "#2a9d8f", "#6a994e"]
+      },
+      marks: [
+        Plot.barX(especes, {
+          x: metrique.col,
+          y: "Espèce",
+          fill: "filiere",
+          sort: { y: "-x" },
+          tip: true
+        }),
+        Plot.text(especes, {
+          x: metrique.col,
+          y: "Espèce",
+          text: (d) => fmt(d[metrique.col], metrique.dec),
+          dx: 6,
+          textAnchor: "start",
+          fill: "currentColor"
+        }),
+        Plot.ruleX([0])
+      ]
+    })
+  )
+);
+```
+
+<details class="note-agreste">
+  <summary>Note de lecture et méthodologie Agreste</summary>
+  <p>${aqua.AQUA_VENTES_PROD.meta.lecture}</p>
+  <p style="white-space: pre-line;">${aqua.AQUA_VENTES_PROD.meta.note}</p>
+  <p><strong>${aqua.AQUA_VENTES_PROD.meta.source}</strong> — ${aqua.AQUA_VENTES_PROD.meta.champ}</p>
+</details>
+</div>
+
+## Emploi par activité principale (ETP)
+
+```js
+const emploiFilieres = aqua.EMPLOI_GLOBAL.donnees.filter(
+  (d) => d["Activité principale"] !== "Total"
+);
+```
+
+<div class="card">
+
+```js
+display(
+  resize((width) =>
+    Plot.plot({
+      width,
+      marginLeft: 250,
+      marginRight: 70,
+      x: { label: "Équivalents temps plein (ETP)", grid: true },
+      y: { label: null },
+      marks: [
+        Plot.barX(emploiFilieres, {
+          x: "ETP",
+          y: "Activité principale",
+          fill: "#0b4f6c",
+          sort: { y: "-x" },
+          tip: true
+        }),
+        Plot.text(emploiFilieres, {
+          x: "ETP",
+          y: "Activité principale",
+          text: (d) => `${fmt(d["ETP"])} ETP`,
+          dx: 6,
+          textAnchor: "start",
+          fill: "currentColor"
+        }),
+        Plot.ruleX([0])
+      ]
+    })
+  )
+);
+```
+
+</div>
