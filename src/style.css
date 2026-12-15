@@ -177,3 +177,11 @@ details.note-agreste summary {
   font-size: clamp(1.1rem, 1.4vw, 1.35rem);
   line-height: 1.25;
 }
+
+/* Autoriser les notes de lecture et légendes à utiliser toute la largeur */
+#observablehq-main details.note-agreste,
+#observablehq-main details.note-agreste p,
+#observablehq-main .card p,
+#observablehq-main .kpi-sous {
+  max-width: none;
+}
