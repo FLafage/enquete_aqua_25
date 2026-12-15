@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import { icon, kpiCard } from "./components/icons.js";
+import { icon, kpiCard, csvButton } from "./components/icons.js";
 
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -127,6 +127,10 @@ const pointsSecrets = donneesCarte.filter((d) => d.estSecret);
 
 <div class="grid grid-cols-2">
   <div class="card">
+    <div class="card-head">
+      <h3>Carte côtière (${espece} — ${destination})</h3>
+      ${csvButton(aqua.CONCH_VENTES_REGION_CONCH)}
+    </div>
 
 ```js
 display(
@@ -196,7 +200,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Classement des bassins (${espece} — ${destination})</h3>
+    <div class="card-head">
+      <h3>Classement des bassins (${espece} — ${destination})</h3>
+      ${csvButton(aqua.CONCH_VENTES_REGION_CONCH)}
+    </div>
 
 ```js
 display(
@@ -266,6 +273,10 @@ const serieCaptage = aqua.CONCH_CAPTAGE_HISTORIQUE.donnees.filter(
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Naissains de captage (2018–2024) — ${varCaptage.label}</h3>
+    ${csvButton(aqua.CONCH_CAPTAGE_HISTORIQUE)}
+  </div>
 
 ```js
 display(
@@ -337,6 +348,10 @@ for (const ligne of aqua.CONCH_EVENEMENTS_EXCEP.donnees) {
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Matrice des événements exceptionnels par bassin</h3>
+    ${csvButton(aqua.CONCH_EVENEMENTS_EXCEP, { couleur: "#e76f51" })}
+  </div>
 
 ```js
 display(

@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import { icon, kpiCard } from "./components/icons.js";
+import { icon, kpiCard, csvButton } from "./components/icons.js";
 
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -113,6 +113,10 @@ const regroupementsGeo = lignesGeo.filter((d) => d.zone.includes("+"));
 
 <div class="grid grid-cols-2">
   <div class="card">
+    <div class="card-head">
+      <h3>${filiereGeo.id === "algo_reg" ? "Permanents vs occasionnels (Algoculture)" : `Carte — ${filiereGeo.label}`}</h3>
+      ${csvButton(aqua[filiereGeo.sheet], { couleur: filiereGeo.couleur })}
+    </div>
 
 ```js
 if (filiereGeo.id === "conch_bassin") {
@@ -165,7 +169,6 @@ if (filiereGeo.id === "conch_bassin") {
     { zone: d.zone, statut: "Permanents", effectif: d["Effectif permanent"] },
     { zone: d.zone, statut: "Occasionnels", effectif: d["Effectif occasionnel"] }
   ]);
-  display(html`<h3>Permanents vs occasionnels par zone (Algoculture)</h3>`);
   display(
     resize((width) =>
       Plot.plot({
@@ -240,7 +243,9 @@ if (filiereGeo.id === "conch_bassin") {
   </div>
 
   <div class="card">
-    <h3>Classement — ${filiereGeo.label}</h3>
+    <div class="card-head">
+      <h3>Classement — ${filiereGeo.label}</h3>${csvButton(aqua[filiereGeo.sheet], { couleur: filiereGeo.couleur })}
+    </div>
 
 ```js
 display(
@@ -305,7 +310,10 @@ const tailleEntr = filieresEmploi.flatMap((d) => [
 
 <div class="grid grid-cols-2">
   <div class="card">
-    <h3>Effectifs permanents et occasionnels</h3>
+    <div class="card-head">
+      <h3>Effectifs permanents et occasionnels</h3>
+      ${csvButton(aqua.EMPLOI_GLOBAL)}
+    </div>
 
 ```js
 display(
@@ -334,7 +342,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Taille des entreprises : ETP moyen vs médian</h3>
+    <div class="card-head">
+      <h3>Taille des entreprises : ETP moyen vs médian</h3>
+      ${csvButton(aqua.EMPLOI_GLOBAL)}
+    </div>
 
 ```js
 display(
@@ -394,6 +405,10 @@ const femmesLong = aqua.EMPLOI_PART_FEMMES.donnees.flatMap((d) =>
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Part des femmes selon le statut et l'activité principale</h3>
+    ${csvButton(aqua.EMPLOI_PART_FEMMES, { couleur: "#2a9d8f" })}
+  </div>
 
 ```js
 display(
@@ -491,7 +506,10 @@ const transSecrets = transBrut
 
 <div class="grid grid-cols-2">
   <div class="card">
-    <h3>Pyramide des âges des dirigeants</h3>
+    <div class="card-head">
+      <h3>Pyramide des âges des dirigeants</h3>
+      ${csvButton(aqua.EMPLOI_DIRIGEANTS_AGE)}
+    </div>
 
 ```js
 display(
@@ -527,7 +545,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Niveau de diplôme des dirigeants</h3>
+    <div class="card-head">
+      <h3>Niveau de diplôme des dirigeants</h3>
+      ${csvButton(aqua.EMPLOI_DIRIGEANTS_DIPLOME, { couleur: "#2a9d8f" })}
+    </div>
 
 ```js
 display(
@@ -562,7 +583,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Régime social des dirigeants</h3>
+    <div class="card-head">
+      <h3>Régime social des dirigeants</h3>
+      ${csvButton(aqua.EMPLOI_DIRIGEANTS_REGIME, { couleur: "#6a994e" })}
+    </div>
 
 ```js
 display(
@@ -598,7 +622,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Projet de transmission ou cessation dans les 5 ans</h3>
+    <div class="card-head">
+      <h3>Projet de transmission ou cessation dans les 5 ans</h3>
+      ${csvButton(aqua.AQUA_PROJET_TRANSMISSION, { couleur: "#e76f51" })}
+    </div>
 
 ```js
 display(

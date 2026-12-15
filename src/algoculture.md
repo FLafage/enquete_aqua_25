@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import { icon, kpiCard } from "./components/icons.js";
+import { icon, kpiCard, csvButton } from "./components/icons.js";
 
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -86,6 +86,10 @@ const macroReg = aqua.ALGO_PROD_ADULTE_REG.donnees.filter(
 
 <div class="grid grid-cols-2">
   <div class="card">
+    <div class="card-head">
+      <h3>Carte régionale — Spiruline (${metriqueSpiru.label})</h3>
+      ${csvButton(aqua.ALGO_PROD_ADULTE_REG, { couleur: "#6a994e" })}
+    </div>
 
 ```js
 display(
@@ -143,7 +147,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Classement régional — Spiruline (${metriqueSpiru.label})</h3>
+    <div class="card-head">
+      <h3>Classement régional — Spiruline (${metriqueSpiru.label})</h3>
+      ${csvButton(aqua.ALGO_PROD_ADULTE_REG, { couleur: "#6a994e" })}
+    </div>
 
 ```js
 display(
@@ -223,7 +230,10 @@ const condiSecrets = condiBrut
 
 <div class="grid grid-cols-2">
   <div class="card">
-    <h3>Destination des ventes — ${especeAlgo}</h3>
+    <div class="card-head">
+      <h3>Destination des ventes — ${especeAlgo}</h3>
+      ${csvButton(aqua.ALGO_CA_DESTI_VENTES, { couleur: "#0b4f6c" })}
+    </div>
 
 ```js
 display(
@@ -260,7 +270,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Conditionnement / transformation — ${especeAlgo}</h3>
+    <div class="card-head">
+      <h3>Conditionnement / transformation — ${especeAlgo}</h3>
+      ${csvButton(aqua.ALGO_CA_CONDI_TRANSFO, { couleur: "#2a9d8f" })}
+    </div>
 
 ```js
 display(
@@ -321,7 +334,10 @@ const aleasSpiru = aqua.ALGO_EVENEMENTS_EXCEP.donnees
 
 <div class="grid grid-cols-2">
   <div class="card">
-    <h3>Part des ventes en valeur sous label (%)</h3>
+    <div class="card-head">
+      <h3>Part des ventes en valeur sous label (%)</h3>
+      ${csvButton(aqua.ALGO_VENTES_LABELS, { couleur: "#6a994e" })}
+    </div>
 
 ```js
 display(
@@ -362,7 +378,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Événements exceptionnels déclarés en spiruline (% d'entreprises)</h3>
+    <div class="card-head">
+      <h3>Événements exceptionnels en spiruline (% d'entreprises)</h3>
+      ${csvButton(aqua.ALGO_EVENEMENTS_EXCEP, { couleur: "#e76f51" })}
+    </div>
 
 ```js
 display(

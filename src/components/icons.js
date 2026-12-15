@@ -14,7 +14,8 @@ const ICONS = {
   chart: `<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>`,
   tag: `<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>`,
   briefcase: `<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
-  percent: `<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>`
+  percent: `<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>`,
+  download: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`
 };
 
 function svgMarkup(name, size, color) {
@@ -43,4 +44,50 @@ export function kpiCard({ titre, valeur, sous = "", icone = "chart", couleur = "
     <div class="kpi-sous">${sous}</div>
   `;
   return div;
+}
+
+function echapperCsv(val) {
+  if (val === null || val === undefined) return "";
+  if (typeof val === "number") return String(val).replace(".", ",");
+  const str = String(val);
+  return /[;"\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+}
+
+export function csvButton(source, { nom, label = "CSV", couleur = "#0b4f6c" } = {}) {
+  const lignes = Array.isArray(source) ? source : (source?.donnees ?? []);
+  const colonnes = Array.isArray(source)
+    ? Object.keys(lignes[0] ?? {}).filter((k) => !k.startsWith("_"))
+    : (source?.colonnes ?? []);
+  const fichier =
+    nom ??
+    (source?.code
+      ? `${source.code.toLowerCase()}_2025.csv`
+      : "donnees_aquaculture_2025.csv");
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-csv";
+  btn.style.setProperty("--ic-color", couleur);
+  btn.title = `Télécharger les données au format CSV (${fichier})`;
+  btn.setAttribute("aria-label", `Télécharger ${fichier}`);
+  btn.innerHTML = `${svgMarkup("download", 15, couleur)}<span>${label}</span>`;
+
+  btn.addEventListener("click", () => {
+    const entete = colonnes.map(echapperCsv).join(";");
+    const corps = lignes.map((ligne) =>
+      colonnes.map((col) => echapperCsv(ligne[col])).join(";")
+    );
+    const contenu = "\uFEFF" + [entete, ...corps].join("\r\n");
+    const blob = new Blob([contenu], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const lien = document.createElement("a");
+    lien.href = url;
+    lien.download = fichier;
+    document.body.appendChild(lien);
+    lien.click();
+    lien.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  return btn;
 }

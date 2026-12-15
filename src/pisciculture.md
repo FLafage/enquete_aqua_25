@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import { icon, kpiCard } from "./components/icons.js";
+import { icon, kpiCard, csvButton } from "./components/icons.js";
 
 const aqua = await FileAttachment("data/aquaculture.json").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -72,6 +72,10 @@ const drom = ["Martinique", "Guadeloupe", "La Réunion"].map((nom) => ({
 
 <div class="grid grid-cols-2">
   <div class="card">
+    <div class="card-head">
+      <h3>Carte du chiffre d'affaires par région</h3>
+      ${csvButton(aqua.PISCI_CA_REGION, { couleur: "#2a9d8f" })}
+    </div>
 
 ```js
 display(
@@ -123,7 +127,10 @@ display(
   </div>
 
   <div class="card">
-    <h3>Top des régions productrices (k€)</h3>
+    <div class="card-head">
+      <h3>Top des régions productrices (k€)</h3>
+      ${csvButton(aqua.PISCI_CA_REGION, { couleur: "#2a9d8f" })}
+    </div>
 
 ```js
 const topRegions = aqua.PISCI_CA_REGION.donnees
@@ -199,6 +206,10 @@ const destData = aqua.PISCI_VENTES_DESTINATION.donnees.filter(
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Ventes piscicoles par espèce et destination — ${metriqueDest.label}</h3>
+    ${csvButton(aqua.PISCI_VENTES_DESTINATION, { couleur: "#2a9d8f" })}
+  </div>
 
 ```js
 display(
@@ -262,6 +273,10 @@ const prixTac = aqua[stadePrix.code].donnees.map((d) => ({
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Prix de la truite portion — ${stadePrix.label}</h3>
+    ${csvButton(aqua[stadePrix.code], { couleur: "#2a9d8f" })}
+  </div>
 
 ```js
 display(

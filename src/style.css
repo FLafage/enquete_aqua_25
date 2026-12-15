@@ -49,7 +49,7 @@ svg {
   font-family: var(--sans-serif);
 }
 
-/* Garantie d'infobulles blanches et lisibles sur tous les graphiques et cartes */
+/* Infobulles blanches et lisibles */
 svg,
 g[aria-label="tip"] {
   --plot-background: #ffffff;
@@ -133,16 +133,30 @@ g[aria-label="tip"] text {
   margin-right: 0.4rem;
 }
 
+/* Titres et notes sur toute la largeur */
+#observablehq-main h1,
+#observablehq-main h2,
+#observablehq-main h3,
+.titre-page,
+.titre-section {
+  max-width: none;
+  text-wrap: wrap;
+}
+
 .titre-page {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.2;
 }
 
 .titre-section {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.25;
 }
 
 details.note-agreste {
@@ -158,30 +172,50 @@ details.note-agreste summary {
   font-weight: 600;
 }
 
-/* Autoriser les titres à utiliser toute la largeur du dashboard */
-#observablehq-main h1,
-#observablehq-main h2,
-#observablehq-main h3,
-.titre-page,
-.titre-section {
-  max-width: none;
-  text-wrap: wrap;
-}
-
-.titre-page {
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-  line-height: 1.2;
-}
-
-.titre-section {
-  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
-  line-height: 1.25;
-}
-
-/* Autoriser les notes de lecture et légendes à utiliser toute la largeur */
 #observablehq-main details.note-agreste,
 #observablehq-main details.note-agreste p,
 #observablehq-main .card p,
 #observablehq-main .kpi-sous {
   max-width: none;
+}
+
+/* En-tête de carte et bouton de téléchargement CSV */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn-csv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ic-color, #0b4f6c);
+  font-family: var(--sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-csv:hover {
+  background: color-mix(in srgb, var(--ic-color, #0b4f6c) 10%, white);
+  border-color: var(--ic-color, #0b4f6c);
+}
+
+.btn-csv:active {
+  transform: translateY(1px);
 }

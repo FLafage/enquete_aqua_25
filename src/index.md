@@ -4,7 +4,7 @@ toc: false
 ---
 
 ```js
-import { icon, kpiCard } from "./components/icons.js";
+import { icon, kpiCard, csvButton } from "./components/icons.js";
 
 const aqua = await FileAttachment("data/aquaculture.json").json();
 
@@ -84,6 +84,10 @@ for (const ligne of aqua.AQUA_VENTES_PROD.donnees) {
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Ventes finales des produits de l'aquaculture — ${metrique.col}</h3>
+    ${csvButton(aqua.AQUA_VENTES_PROD)}
+  </div>
 
 ```js
 display(
@@ -145,6 +149,10 @@ const emploiFilieres = aqua.EMPLOI_GLOBAL.donnees.filter(
 ```
 
 <div class="card">
+  <div class="card-head">
+    <h3>Équivalents temps plein (ETP) par filière</h3>
+    ${csvButton(aqua.EMPLOI_GLOBAL)}
+  </div>
 
 ```js
 display(
