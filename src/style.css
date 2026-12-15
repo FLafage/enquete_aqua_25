@@ -157,3 +157,23 @@ details.note-agreste summary {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* Autoriser les titres à utiliser toute la largeur du dashboard */
+#observablehq-main h1,
+#observablehq-main h2,
+#observablehq-main h3,
+.titre-page,
+.titre-section {
+  max-width: none;
+  text-wrap: wrap;
+}
+
+.titre-page {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.titre-section {
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.25;
+}
